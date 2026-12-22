@@ -1,0 +1,45 @@
+appId: io.glance.teleprompter
+productName: Glance
+copyright: Copyright © 2026 Glance
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraMetadata:
+  main: dist-electron/main.js
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Utility
+  maintainer: Glance <hello@glance-teleprompter.local>
+  icon: build/icon.png
+  executableName: glance-teleprompter
+  synopsis: Minimal desktop teleprompter overlay
+  description: Floating three-region continuous marquee teleprompter designed for Ubuntu Linux (XWayland & Wayland aware).
+  desktop:
+    Name: Glance Teleprompter
+    Comment: Minimal floating desktop teleprompter
+    Categories: Utility;AudioVideo;
+    StartupWMClass: glance-teleprompter
+    Keywords: teleprompter;script;overlay;webcam;presentation;
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+appImage:
+  artifactName: Glance-${version}-${arch}.${ext}
